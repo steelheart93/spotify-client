@@ -1,0 +1,16 @@
+<h1>Logged in as {{me.display_name}}</h1>
+<div class="media">
+    <div class="pull-left">
+        <img class="media-object" width="150" [src]="me.images[0].url" />
+    </div>
+    <div class="media-body">
+        <dl class="dl-horizontal">
+            <dt>Display name</dt>
+            <dd class="clearfix">{{me.display_name}}</dd>
+            <dt>Email</dt>
+            <dd>{{me.email}}</dd>
+            <dt>Country</dt>
+            <dd>{{me.country}}</dd>
+        </dl>
+    </div>
+</div>
