@@ -1,16 +1,21 @@
-<h1>Logged in as {{me.display_name}}</h1>
-<div class="media">
-    <div class="pull-left">
-        <img class="media-object" width="150" [src]="image" />
+<div class="col-md-9">
+    <h1>{{me.display_name=="" ? "Please Re-Login":"Logged in as "+me.display_name}}</h1>
+
+    <br><br><br>
+
+    <div class="media">
+        <img class="mr-3" width="150" [src]="image=='' ? 'https://via.placeholder.com/150':image">
+        <div class="media-body">
+            <dl class="dl-horizontal">
+                <dt>Profile Name</dt>
+                <dd class="clearfix">{{me.display_name=="" ? "None":me.display_name}}</dd>
+                <dt>Email</dt>
+                <dd>{{me.email=="" ? "None":me.email}}</dd>
+                <dt>Country</dt>
+                <dd>{{me.country=="" ? "None":me.country}}</dd>
+            </dl>
+        </div>
     </div>
-    <div class="media-body">
-        <dl class="dl-horizontal">
-            <dt>Display name</dt>
-            <dd class="clearfix">{{me.display_name}}</dd>
-            <dt>Email</dt>
-            <dd>{{me.email}}</dd>
-            <dt>Country</dt>
-            <dd>{{me.country}}</dd>
-        </dl>
-    </div>
+    <br>
+    <a class="btn btn-primary" href="http://localhost:8888/">Re-Login</a>
 </div>

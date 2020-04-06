@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostBinding } from '@angular/core';
 import SpotifyWebApi from 'spotify-web-api-js';
 
 @Component({
@@ -6,10 +6,18 @@ import SpotifyWebApi from 'spotify-web-api-js';
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css']
 })
-
 export class ProfileComponent implements OnInit {
+
+  @HostBinding("class") classes = "row";
+
   spotifyWebApi = new SpotifyWebApi();
-  me: any = {};
+
+  me: any = {
+    display_name: "",
+    email: "",
+    country: ""
+  };
+
   image: string = "";
 
   constructor() {
