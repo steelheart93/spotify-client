@@ -1,6 +1,9 @@
 audio {
     width: 100%;
     opacity: 0.7;
-    margin-top: 20px;
     margin-bottom: 20px;
+}
+
+#audioName{
+    margin-top: 20px;
 }

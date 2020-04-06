@@ -11,6 +11,6 @@ export class SpotifyApiService {
   constructor() { }
 
   searchTracks(query: string, limit: number) {
-    return this.spotifyWebApi.searchTracks("Rain", { limit: limit });
+    return this.spotifyWebApi.searchTracks(query, { limit: limit });
   }
 }
