@@ -10,6 +10,7 @@ import SpotifyWebApi from 'spotify-web-api-js';
 export class ProfileComponent implements OnInit {
   spotifyWebApi = new SpotifyWebApi();
   me: any = {};
+  image: string = "";
 
   constructor() {
     const params: any = this.getHashParams();
@@ -31,9 +32,12 @@ export class ProfileComponent implements OnInit {
       res => {
         console.log(res);
         this.me = res;
+        return res.images[0].url;
       },
       error => console.log(error)
-    );
+    ).then(img => {
+      this.image = img + "";
+    });
   }
 
   /**
